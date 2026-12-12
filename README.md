@@ -96,3 +96,37 @@ https://github.com/nisha7621/TrackMyBus
 ## Note
 
 This is the initial UI skeleton. Dynamic features such as live GPS tracking, database-driven bus information, and real-time updates are planned for later development stages.
+
+## Week 2 – Backend API Development
+
+### Bus Route Management API
+
+Implemented REST API endpoints for managing bus routes.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/bus-routes` | List all bus routes |
+| POST | `/api/bus-routes` | Create a bus route |
+| GET | `/api/bus-routes/{id}` | View a bus route |
+| PUT/PATCH | `/api/bus-routes/{id}` | Update a bus route |
+| DELETE | `/api/bus-routes/{id}` | Delete a bus route |
+
+### Database
+- Database: SQLite (development)
+- Table: `bus_routes`
+- Database migrations created using Laravel.
+
+### Testing
+Run the feature tests using:
+
+```bash
+php artisan test --filter=BusRouteApiTest
+```
+
+Two API feature tests passed, covering bus route creation, database persistence, and retrieval.
+
+### API Testing
+The endpoints were tested locally using PowerShell HTTP requests. Created bus route data was successfully retrieved from the database.
+
+### Current Status
+Week 2 backend API implementation completed locally. Changes are available on the `feat/cynaris-trackmybus-backend` branch.
