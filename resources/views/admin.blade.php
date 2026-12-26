@@ -1,505 +1,358 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - TrackMyBus</title>
-
+    <title>TrackMyBus - Admin Dashboard</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
+        * { box-sizing: border-box; }
         body {
-            background: #f4f7fb;
-            color: #263238;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
         }
-
         header {
-            background: #173b67;
+            background: #123b65;
             color: white;
-            padding: 20px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            padding: 22px 5%;
         }
-
-        header h2 span {
-            color: #ffd166;
-        }
-
-        header a {
+        header h1 { margin: 0 0 6px; }
+        nav { margin-top: 14px; }
+        nav a {
             color: white;
+            margin-right: 18px;
             text-decoration: none;
         }
-
-        .container {
-            padding: 35px 5%;
-            max-width: 1400px;
-            margin: auto;
-        }
-
-        .welcome {
-            margin-bottom: 28px;
-        }
-
-        .welcome h1 {
-            color: #173b67;
-            margin-bottom: 8px;
-        }
-
-        .welcome p {
-            color: #687782;
-        }
-
+        main { max-width: 1200px; margin: auto; padding: 24px; }
         .stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 18px;
-            margin-bottom: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
         }
-
         .card, .panel {
             background: white;
-            padding: 22px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #0000000d;
         }
-
-        .card h3 {
-            color: #687782;
-            font-size: 15px;
-            margin-bottom: 12px;
-        }
-
-        .card h2 {
-            color: #173b67;
-            font-size: 28px;
-        }
-
-        .panel {
-            margin-bottom: 25px;
-        }
-
-        .panel h2 {
-            color: #173b67;
-            margin-bottom: 18px;
-        }
-
-        .route-form {
+        .stat-number { font-size: 30px; font-weight: bold; margin-top: 10px; }
+        .panel { margin-bottom: 24px; }
+        h2 { margin-top: 0; color: #123b65; }
+        form {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 14px;
+            gap: 12px;
+            align-items: end;
         }
-
-        input {
+        input, select, button {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ccd5df;
-            border-radius: 7px;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
             font-size: 14px;
         }
-
         button {
-            padding: 12px 18px;
-            background: #173b67;
+            background: #1769aa;
             color: white;
             border: none;
-            border-radius: 7px;
             cursor: pointer;
             font-weight: bold;
         }
-
-        button:hover {
-            background: #24558c;
-        }
-
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        .table-wrapper {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 650px;
-        }
-
+        button:hover { background: #104d80; }
+        .delete-btn { background: #dc2626; padding: 8px; }
+        .message { margin: 12px 0; font-weight: bold; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 650px; }
         th, td {
-            padding: 14px;
             text-align: left;
-            border-bottom: 1px solid #edf0f4;
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
         }
-
-        th {
-            background: #f4f7fb;
-            color: #173b67;
-        }
-
-        .status {
-            color: #16834a;
-            font-weight: bold;
-        }
-
-        .delete-btn {
-            background: #dc3545;
-            padding: 8px 12px;
-        }
-
-        .delete-btn:hover {
-            background: #b52a37;
-        }
-
-        .message {
-            margin-top: 15px;
-            font-size: 14px;
-        }
-
-        .success {
-            color: #16834a;
-        }
-
-        .error {
-            color: #dc3545;
-        }
-
-        .modules {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 18px;
-        }
-
-        .module h3 {
-            color: #173b67;
-            margin-bottom: 10px;
-        }
-
-        .module p {
-            color: #687782;
-            line-height: 1.5;
-        }
-
-        .back {
-            display: inline-block;
-            margin-top: 15px;
-            color: #173b67;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
+        th { background: #eff6ff; }
+        .status { color: #15803d; font-weight: bold; }
+        .inactive { color: #dc2626; font-weight: bold; }
+        .back { color: #1769aa; text-decoration: none; }
         @media (max-width: 600px) {
-            header {
-                padding: 18px 5%;
-            }
-
-            .container {
-                padding: 25px 4%;
-            }
-
-            .card, .panel {
-                padding: 18px;
-            }
+            main { padding: 14px; }
+            header { padding: 18px; }
         }
     </style>
 </head>
-
 <body>
-
 <header>
-    <h2>Track<span>MyBus</span> | Admin Panel</h2>
-    <a href="/">Home</a>
+    <h1>TrackMyBus Admin Dashboard</h1>
+    <p>Public Transit Management System</p>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/admin">Admin</a>
+        <a href="/driver">Driver</a>
+        <a href="/passenger">Passenger</a>
+    </nav>
 </header>
 
-<main class="container">
-
-    <section class="welcome">
-        <h1>Admin Dashboard</h1>
-        <p>Welcome! Manage your public transit system from here.</p>
-    </section>
+<main>
+    <h2>System Overview</h2>
 
     <section class="stats">
         <div class="card">
-            <h3>Total Buses</h3>
-            <h2>--</h2>
+            Total Buses
+            <div class="stat-number" id="busCount">0</div>
         </div>
-
         <div class="card">
-            <h3>Total Drivers</h3>
-            <h2>--</h2>
+            Active Buses
+            <div class="stat-number" id="activeBusCount">0</div>
         </div>
-
         <div class="card">
-            <h3>Total Routes</h3>
-            <h2 id="totalRoutes">0</h2>
+            Total Routes
+            <div class="stat-number" id="routeCount">0</div>
         </div>
-
         <div class="card">
-            <h3>Active Routes</h3>
-            <h2 id="activeRoutes">0</h2>
+            Active Routes
+            <div class="stat-number" id="activeRouteCount">0</div>
         </div>
     </section>
 
     <section class="panel">
-        <h2>Add New Bus Route</h2>
-
-        <form class="route-form" id="routeForm">
-
-            <input type="text" id="route_name"
-                placeholder="Route Name" required>
-
-            <input type="text" id="start_location"
-                placeholder="Starting Location" required>
-
-            <input type="text" id="end_location"
-                placeholder="Ending Location" required>
-
-            <input type="number" id="distance_km"
-                placeholder="Distance (km)"
-                step="0.01" min="0.01" required>
-
-            <input type="number" id="estimated_duration_minutes"
-                placeholder="Duration (minutes)"
-                min="1" required>
-
-            <button type="submit" id="addRouteButton">
-                Add Route
-            </button>
-
+        <h2>Add New Bus</h2>
+        <form id="busForm">
+            <input name="bus_number" placeholder="Bus Number (BUS-101)" required>
+            <input name="registration_number" placeholder="Registration (KA01AB1234)" required>
+            <select name="bus_type" required>
+                <option value="">Select Bus Type</option>
+                <option value="AC">AC</option>
+                <option value="Non-AC">Non-AC</option>
+                <option value="Electric">Electric</option>
+            </select>
+            <input name="capacity" type="number" min="1" placeholder="Passenger Capacity" required>
+            <button type="submit">Add Bus</button>
         </form>
-
-        <p id="routeMessage" class="message"></p>
+        <div class="message" id="busMessage" role="status"></div>
     </section>
 
     <section class="panel">
-        <h2>Bus Route Management</h2>
-
-        <p id="loadingMessage">Loading bus routes...</p>
-
-        <div class="table-wrapper">
+        <h2>All Buses</h2>
+        <p id="busLoading">Loading buses...</p>
+        <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
-                        <th>Route Name</th>
-                        <th>Starting Point</th>
-                        <th>Destination</th>
-                        <th>Distance</th>
+                        <th>Bus Number</th>
+                        <th>Registration</th>
+                        <th>Type</th>
+                        <th>Capacity</th>
                         <th>Status</th>
                         <th>Action</th>
                     </tr>
                 </thead>
-
-                <tbody id="routeTableBody">
-                </tbody>
+                <tbody id="busTable"></tbody>
             </table>
         </div>
     </section>
 
     <section class="panel">
-        <h2>System Management</h2>
+        <h2>Add New Bus Route</h2>
+        <form id="routeForm">
+            <input name="route_name" placeholder="Route Name" required>
+            <input name="start_location" placeholder="Starting Location" required>
+            <input name="end_location" placeholder="Destination" required>
+            <input name="distance_km" type="number" step="0.01" min="0.01" placeholder="Distance (km)" required>
+            <input name="estimated_duration_minutes" type="number" min="1" placeholder="Duration (minutes)" required>
+            <button type="submit">Add Route</button>
+        </form>
+        <div class="message" id="routeMessage" role="status"></div>
+    </section>
 
-        <div class="modules">
-
-            <div class="module">
-                <h3>Manage Buses</h3>
-                <p>View and manage public transit buses.</p>
-            </div>
-
-            <div class="module">
-                <h3>Manage Drivers</h3>
-                <p>View driver details and assignments.</p>
-            </div>
-
-            <div class="module">
-                <h3>Manage Routes</h3>
-                <p>Manage available public bus routes.</p>
-            </div>
-
-            <div class="module">
-                <h3>System Overview</h3>
-                <p>Monitor the transit management system.</p>
-            </div>
-
+    <section class="panel">
+        <h2>All Bus Routes</h2>
+        <p id="routeLoading">Loading routes...</p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Route</th>
+                        <th>Start</th>
+                        <th>Destination</th>
+                        <th>Distance</th>
+                        <th>Duration</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="routeTable"></tbody>
+            </table>
         </div>
     </section>
 
-    <a href="/" class="back">← Back to Home</a>
-
+    <p><a class="back" href="/">Back to Home</a></p>
 </main>
 
 <script>
-    const API_URL = '/api/bus-routes';
+const busTable = document.getElementById('busTable');
+const routeTable = document.getElementById('routeTable');
 
-    const routeForm = document.getElementById('routeForm');
-    const routeTableBody = document.getElementById('routeTableBody');
-    const routeMessage = document.getElementById('routeMessage');
-    const loadingMessage = document.getElementById('loadingMessage');
-    const addRouteButton = document.getElementById('addRouteButton');
-
-    function showMessage(message, type) {
-        routeMessage.textContent = message;
-        routeMessage.className = 'message ' + type;
-    }
-
-    async function loadRoutes() {
-        loadingMessage.textContent = 'Loading bus routes...';
-
-        try {
-            const response = await fetch(API_URL);
-
-            if (!response.ok) {
-                throw new Error('Unable to load bus routes.');
-            }
-
-            const routes = await response.json();
-
-            routeTableBody.replaceChildren();
-
-            document.getElementById('totalRoutes').textContent = routes.length;
-
-            const activeCount = routes.filter(
-                route => route.is_active
-            ).length;
-
-            document.getElementById('activeRoutes').textContent = activeCount;
-
-            if (routes.length === 0) {
-                loadingMessage.textContent = 'No bus routes available yet.';
-                return;
-            }
-
-            loadingMessage.textContent = '';
-
-            routes.forEach(route => {
-                const row = document.createElement('tr');
-
-                const values = [
-                    route.route_name,
-                    route.start_location,
-                    route.end_location,
-                    route.distance_km + ' km',
-                    route.is_active ? 'Active' : 'Inactive'
-                ];
-
-                values.forEach((value, index) => {
-                    const cell = document.createElement('td');
-                    cell.textContent = value;
-
-                    if (index === 4 && route.is_active) {
-                        cell.className = 'status';
-                    }
-
-                    row.appendChild(cell);
-                });
-
-                const actionCell = document.createElement('td');
-                const deleteButton = document.createElement('button');
-
-                deleteButton.textContent = 'Delete';
-                deleteButton.className = 'delete-btn';
-
-                deleteButton.addEventListener('click', () => {
-                    deleteRoute(route.id);
-                });
-
-                actionCell.appendChild(deleteButton);
-                row.appendChild(actionCell);
-
-                routeTableBody.appendChild(row);
-            });
-
-        } catch (error) {
-            loadingMessage.textContent = error.message;
-        }
-    }
-
-    routeForm.addEventListener('submit', async function(event) {
-        event.preventDefault();
-
-        addRouteButton.disabled = true;
-        addRouteButton.textContent = 'Saving...';
-
-        showMessage('Saving bus route...', '');
-
-        const routeData = {
-            route_name: document.getElementById('route_name').value,
-            start_location: document.getElementById('start_location').value,
-            end_location: document.getElementById('end_location').value,
-            distance_km: Number(document.getElementById('distance_km').value),
-            estimated_duration_minutes: Number(
-                document.getElementById('estimated_duration_minutes').value
-            ),
-            is_active: true
-        };
-
-        try {
-            const response = await fetch(API_URL, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify(routeData)
-            });
-
-            const result = await response.json();
-
-            if (!response.ok) {
-                const validationErrors = result.errors
-                    ? Object.values(result.errors).flat().join(' ')
-                    : result.message || 'Unable to save route.';
-
-                throw new Error(validationErrors);
-            }
-
-            showMessage('Bus route added successfully!', 'success');
-
-            routeForm.reset();
-
-            await loadRoutes();
-
-        } catch (error) {
-            showMessage(error.message, 'error');
-        } finally {
-            addRouteButton.disabled = false;
-            addRouteButton.textContent = 'Add Route';
+async function apiRequest(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            ...options.headers
         }
     });
 
-    async function deleteRoute(id) {
-        if (!confirm('Are you sure you want to delete this route?')) {
-            return;
-        }
+    const data = await response.json();
 
-        try {
-            const response = await fetch(`${API_URL}/${id}`, {
-                method: 'DELETE',
-                headers: {
-                    'Accept': 'application/json'
-                }
-            });
-
-            if (!response.ok) {
-                throw new Error('Unable to delete bus route.');
-            }
-
-            showMessage('Bus route deleted successfully!', 'success');
-
-            await loadRoutes();
-
-        } catch (error) {
-            showMessage(error.message, 'error');
-        }
+    if (!response.ok) {
+        const errors = data.errors
+            ? Object.values(data.errors).flat().join(' ')
+            : data.message || 'Something went wrong.';
+        throw new Error(errors);
     }
 
-    loadRoutes();
-</script>
+    return data;
+}
 
+function addCell(row, value) {
+    const cell = document.createElement('td');
+    cell.textContent = value ?? '';
+    row.appendChild(cell);
+}
+
+function addDeleteButton(row, url, reloadFunction, label) {
+    const cell = document.createElement('td');
+    const button = document.createElement('button');
+    button.textContent = 'Delete';
+    button.className = 'delete-btn';
+
+    button.addEventListener('click', async () => {
+        if (!confirm('Are you sure you want to delete this ' + label + '?')) return;
+
+        try {
+            await apiRequest(url, { method: 'DELETE' });
+            await reloadFunction();
+        } catch (error) {
+            alert(error.message);
+        }
+    });
+
+    cell.appendChild(button);
+    row.appendChild(cell);
+}
+
+async function loadBuses() {
+    const loading = document.getElementById('busLoading');
+    loading.textContent = 'Loading buses...';
+
+    try {
+        const buses = await apiRequest('/api/buses');
+        busTable.replaceChildren();
+
+        buses.forEach(bus => {
+            const row = document.createElement('tr');
+            addCell(row, bus.bus_number);
+            addCell(row, bus.registration_number);
+            addCell(row, bus.bus_type);
+            addCell(row, bus.capacity);
+
+            const status = document.createElement('td');
+            status.textContent = bus.is_active ? 'Active' : 'Inactive';
+            status.className = bus.is_active ? 'status' : 'inactive';
+            row.appendChild(status);
+
+            addDeleteButton(row, '/api/buses/' + bus.id, loadBuses, 'bus');
+            busTable.appendChild(row);
+        });
+
+        document.getElementById('busCount').textContent = buses.length;
+        document.getElementById('activeBusCount').textContent =
+            buses.filter(bus => bus.is_active).length;
+
+        loading.textContent = buses.length ? '' : 'No buses added yet.';
+    } catch (error) {
+        loading.textContent = 'Could not load buses: ' + error.message;
+    }
+}
+
+async function loadRoutes() {
+    const loading = document.getElementById('routeLoading');
+    loading.textContent = 'Loading routes...';
+
+    try {
+        const routes = await apiRequest('/api/bus-routes');
+        routeTable.replaceChildren();
+
+        routes.forEach(route => {
+            const row = document.createElement('tr');
+            addCell(row, route.route_name);
+            addCell(row, route.start_location);
+            addCell(row, route.end_location);
+            addCell(row, route.distance_km + ' km');
+            addCell(row, route.estimated_duration_minutes + ' min');
+
+            addDeleteButton(row, '/api/bus-routes/' + route.id, loadRoutes, 'route');
+            routeTable.appendChild(row);
+        });
+
+        document.getElementById('routeCount').textContent = routes.length;
+        document.getElementById('activeRouteCount').textContent =
+            routes.filter(route => route.is_active).length;
+
+        loading.textContent = routes.length ? '' : 'No routes added yet.';
+    } catch (error) {
+        loading.textContent = 'Could not load routes: ' + error.message;
+    }
+}
+
+document.getElementById('busForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.target;
+    const message = document.getElementById('busMessage');
+    const values = Object.fromEntries(new FormData(form).entries());
+    values.capacity = Number(values.capacity);
+    values.is_active = true;
+
+    try {
+        await apiRequest('/api/buses', {
+            method: 'POST',
+            body: JSON.stringify(values)
+        });
+        message.textContent = 'Bus added successfully!';
+        message.style.color = 'green';
+        form.reset();
+        await loadBuses();
+    } catch (error) {
+        message.textContent = error.message;
+        message.style.color = 'red';
+    }
+});
+
+document.getElementById('routeForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.target;
+    const message = document.getElementById('routeMessage');
+    const values = Object.fromEntries(new FormData(form).entries());
+    values.distance_km = Number(values.distance_km);
+    values.estimated_duration_minutes = Number(values.estimated_duration_minutes);
+
+    try {
+        await apiRequest('/api/bus-routes', {
+            method: 'POST',
+            body: JSON.stringify(values)
+        });
+        message.textContent = 'Route added successfully!';
+        message.style.color = 'green';
+        form.reset();
+        await loadRoutes();
+    } catch (error) {
+        message.textContent = error.message;
+        message.style.color = 'red';
+    }
+});
+
+loadBuses();
+loadRoutes();
+</script>
 </body>
 </html>
