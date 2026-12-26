@@ -446,7 +446,7 @@
             status.classList.add('error');
         }, {
             enableHighAccuracy: true,
-            timeout: 15000,
+            timeout: 30000,
             maximumAge: 5000
         });
     }
@@ -472,7 +472,7 @@
         status.textContent = 'Requesting location permission...';
 
         sendBusLocation();
-        gpsTimer = setInterval(sendBusLocation, 15000);
+        gpsTimer = setInterval(sendBusLocation, 30000);
     }
 
     function stopGpsSharing() {

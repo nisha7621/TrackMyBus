@@ -1,45 +1,38 @@
+
 # TrackMyBus – Public Transit Management System
 
-TrackMyBus is a Laravel-based public transit management system with separate dashboards for Admin, Driver and Passenger users.
+## Project Overview
+TrackMyBus is a Laravel-based public transit management system that helps administrators manage buses and routes, drivers share GPS locations, and passengers view bus locations and estimated arrival times.
 
-## Week 3 – Frontend Integration and System Implementation
+## Main Features
 
-### Completed Features
+### Admin
+- View all buses and routes.
+- View bus details, including registration number, type, capacity and status.
+- Manage bus and route information.
 
-- Responsive Admin Dashboard.
-- Admin dashboard showing all buses and bus routes.
-- Add and delete bus routes and manage buses.
-- Passenger Portal displaying available bus routes.
-- Driver Portal displaying bus and route information.
-- Role-based login for Admin, Driver and Passenger.
-- Driver GPS location sharing.
-- Passenger live bus location tracking using Leaflet and OpenStreetMap.
-- Automatic bus location refresh on the passenger map.
-- Approximate GPS-based ETA estimation.
-- Route map showing Majestic to Electronic City.
-- Loading messages and error handling.
-- Mobile-responsive layouts.
+### Driver
+- Driver login and dashboard.
+- Start and stop GPS sharing.
+- Send the driver's current location to the system every **30 seconds** while GPS sharing is active.
 
-### ETA Implementation
+### Passenger
+- Passenger login and dashboard.
+- View available bus routes.
+- View bus positions on a live map.
+- Map positions refresh every 10 seconds.
+- View approximate GPS-based estimated arrival time and remaining distance.
 
-- Uses the driver's GPS location.
-- Calculates approximate remaining distance to the destination.
-- Estimates arrival time using an assumed average speed of 25 km/h.
-- ETA is approximate and is not traffic-aware.
+## Technology Stack
+- Laravel 12
+- PHP 8.2
+- SQLite
+- JavaScript
+- Blade templates
+- Leaflet maps
+- OpenStreetMap
 
-### GPS Tracking
-
-- Driver location is sent periodically while GPS sharing is active.
-- Passenger dashboard retrieves bus locations automatically.
-- The map displays the latest available bus position.
-
-### User Roles
-
-1. **Admin:** Manages buses and routes and views system information.
-2. **Driver:** Views bus information and shares GPS location.
-3. **Passenger:** Views available routes, bus locations and estimated arrival time.
-
-### Sample Demo Login Accounts
+## Demo Login Accounts
 
 | Role | Email | Password |
 |---|---|---|
@@ -47,37 +40,64 @@ TrackMyBus is a Laravel-based public transit management system with separate das
 | Driver | driver@trackmybus.test | Driver@123 |
 | Passenger | passenger@trackmybus.test | Passenger@123 |
 
-These are development demo accounts. Change the passwords before any public deployment.
+These are demonstration credentials. Change them before any real deployment.
 
-### Technology Stack
+## Demo Bus and Route
+- Bus ID: BUS001
+- Registration: KA01AB1234
+- Type: Electric
+- Capacity: 50
+- Route: Majestic to Electronic City
+- Distance: 20 km
+- Estimated duration: 60 minutes
 
-- Laravel 12
-- PHP 8.2
-- SQLite Database
-- HTML, CSS and JavaScript
-- Blade Templates
-- Leaflet Maps
-- OpenStreetMap
+## GPS and ETA Notes
+- Driver GPS sharing requires browser location permission and the driver page to remain open.
+- GPS updates are sent every 30 seconds while sharing is active.
+- The passenger map refreshes location data every 10 seconds.
+- ETA is an approximation based on GPS position, straight-line distance and an assumed speed of 25 km/h.
+- ETA is not traffic-aware and does not use real road-routing calculations.
+- The displayed route line is an approximate connection between the route endpoints.
 
-### Testing
+## Running the Project
 
-- Tested Admin, Driver and Passenger login.
-- Verified all three role dashboards.
-- Verified bus and route information in the Admin Dashboard.
-- Verified GPS location sharing and passenger map updates.
-- Verified approximate ETA display.
-- Laravel automated tests: 4 passed (7 assertions).
+1. Install project dependencies:
 
-### Current Status
+   `composer install`
 
-Week 3 core requirements implemented and tested:
+2. Install frontend dependencies:
 
-- ETA estimate displayed.
-- Admin Dashboard displays all buses currently in the database.
-- Three user roles working.
+   `npm install`
 
-### Future Improvements
+3. Configure the `.env` file and SQLite database.
 
-- Update driver location every 30 seconds.
-- Improve ETA accuracy using real road routes and traffic information.
-- Add further security and deployment improvements.
+4. Run migrations:
+
+   `php artisan migrate`
+
+5. Start the Laravel server:
+
+   `php artisan serve`
+
+6. Open:
+
+   `http://127.0.0.1:8000`
+
+## Project Structure
+
+- `app/Models` – Application models.
+- `app/Http/Controllers` – Application controllers.
+- `database/migrations` – Database migrations.
+- `resources/views` – Blade dashboard pages.
+- `routes/web.php` – Web routes.
+- `routes/api.php` – GPS API routes.
+
+## Future Improvements
+- Real road-based routing.
+- Traffic-aware ETA calculations.
+- Stronger API authentication and authorization.
+- Deployment to a public hosting platform.
+- More advanced driver and passenger features.
+
+## Project Status
+Week 4 final implementation and demonstration checks: driver GPS sharing, passenger live map, approximate ETA, and Admin, Driver and Passenger dashboards.
